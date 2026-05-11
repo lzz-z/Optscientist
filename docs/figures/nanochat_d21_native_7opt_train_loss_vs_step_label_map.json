@@ -1,0 +1,44 @@
+{
+  "RS-MR": {
+    "run_name": "rank_008__oe_20260325_222424",
+    "source_label": "oe_20260325_222424",
+    "final_rank": 1,
+    "final_val_bpb": 0.7983752117536754
+  },
+  "Muon": {
+    "run_name": "rank_001__muon_dsl",
+    "source_label": "muon_dsl",
+    "final_rank": 11,
+    "final_val_bpb": 0.802948789453371
+  },
+  "Sophia": {
+    "run_name": "rank_005__sophia_dsl",
+    "source_label": "sophia_dsl",
+    "final_rank": 12,
+    "final_val_bpb": 0.877353202197063
+  },
+  "AdamW": {
+    "run_name": "rank_002__adamw_dsl",
+    "source_label": "adamw_dsl",
+    "final_rank": 13,
+    "final_val_bpb": 0.8984154814844716
+  },
+  "RMSProp": {
+    "run_name": "rank_003__rmsprop_dsl",
+    "source_label": "rmsprop_dsl",
+    "final_rank": 14,
+    "final_val_bpb": 0.9016054240634809
+  },
+  "Lion": {
+    "run_name": "rank_004__lion_dsl",
+    "source_label": "lion_dsl",
+    "final_rank": 15,
+    "final_val_bpb": 0.9201006555095457
+  },
+  "SGD+Momentum": {
+    "run_name": "rank_006__sgd_momentum_dsl",
+    "source_label": "sgd_momentum_dsl",
+    "final_rank": 16,
+    "final_val_bpb": 1.1493984203102805
+  }
+}

@@ -1,0 +1,105 @@
+max_iterations: 500
+checkpoint_interval: 20
+log_level: INFO
+random_seed: 42
+file_suffix: ".py"
+
+seed_program_paths:
+  - "seeds/top100_alltime/*.py"
+  - "seeds/seed_nesterov_polar.py"
+  - "seeds/seed_normuon_row_state.py"
+  - "seeds/seed_scalar_polar.py"
+  - "seeds/seed_block_rms.py"
+  - "seeds/seed_sketch_shampoo.py"
+  - "seeds/seed_magma_repro_module_skip_update.py"
+  - "seeds/seed_magma_repro_module_blockstate.py"
+  - "seeds/seed_magma_rmsprop_blockstate.py"
+  - "seeds/seed_magma_momentum_blockstate.py"
+  - "seeds/seed_magma_polar_blockstate.py"
+  - "seeds/seed_magma_tiled_blockstate.py"
+
+llm:
+  api_base: "https://api.openai.com/v1"
+  api_key: "${AUTORESEARCH_API_KEY}"
+  primary_model: "gpt-4.1"
+  primary_model_weight: 1.0
+  temperature: 0.45
+  max_tokens: 1800
+  timeout: 120
+  retries: 2
+  retry_delay: 5
+
+database:
+  population_size: 100
+  archive_size: 40
+  num_islands: 3
+  feature_dimensions:
+    - "val_bpb"
+    - "opt_state_mem_mb"
+  feature_bins: 10
+  in_memory: true
+  log_prompts: true
+  reject_duplicate_signatures: true
+  signature_novelty_penalty: 1.5
+
+evaluator:
+  timeout: 7200
+  max_retries: 2
+  parallel_evaluations: 4
+  enable_artifacts: true
+  cascade_evaluation: false
+
+multiscale_evaluation:
+  enabled: true
+  target_profile_for_mem: "gpt2_514p3m"
+  aggregate_mode: "weighted_zero_for_missing"
+  stages:
+    - name: "stage_49p8m"
+      model_profile: "gpt2_49p8m"
+      num_steps: 300
+      score_weight: 0.15
+      promote_max_val_bpb: 1.40
+      timeout_seconds: 900
+    - name: "stage_96p0m"
+      model_profile: "gpt2_96p0m"
+      num_steps: 300
+      score_weight: 0.20
+      promote_max_val_bpb: 1.28
+      timeout_seconds: 1200
+    - name: "stage_201p1m"
+      model_profile: "gpt2_201p1m"
+      num_steps: 300
+      score_weight: 0.25
+      promote_max_val_bpb: 1.18
+      timeout_seconds: 1800
+    - name: "stage_514p3m"
+      model_profile: "gpt2_514p3m"
+      num_steps: 300
+      score_weight: 0.40
+      timeout_seconds: 2400
+
+multi_agent:
+  enable_multi_agent: true
+  enable_stage2_dsl_evolution: true
+  max_stage1_rounds: 8
+  max_stage2_rounds: 2
+  candidates_per_round: 4
+  max_engineer_repairs: 1
+  bootstrap_seed_limit: 0
+  stage2_failure_window: 3
+  stage2_plateau_window: 3
+  target_stage_failure_window: 2
+  objective_name: "pass_stage_514p3m"
+  objective_summary: >
+    Prioritize candidates that successfully complete stage_514p3m.
+    Use combined_score only as a secondary signal after the target stage becomes reachable.
+  target_stage_name: "stage_514p3m"
+  target_stage_weight: 0.40
+  target_stage_pass_bonus: 0.30
+  target_stage_fail_penalty: 0.12
+  scalability_weight: 0.15
+  scalability_mem_budget_mb: 3800
+  paper_briefs_dir: "paper_briefs"
+  max_paper_briefs: 4
+  max_paper_summary_chars: 1200
+  output_subdir: "multi_agent_514p3m"

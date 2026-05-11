@@ -1,0 +1,220 @@
+# ============================================================
+# OpenEvolve — DSL Optimizer Search Configuration
+# ============================================================
+# 每次 evaluation 现在是多精度固定-step级联：
+#   49.8M -> 96.0M -> 201.1M -> 514.3M
+# 同一 stage 内所有候选严格按相同步数比较，不再按相同时间比较。
+# ============================================================
+
+max_iterations: 5000
+checkpoint_interval: 5
+log_level: INFO
+random_seed: 42
+seed_program_paths:
+  - "seeds/top100_alltime/*.py"
+  - "seeds/seed_nesterov_polar.py"
+  - "seeds/seed_normuon_row_state.py"
+  - "seeds/seed_scalar_polar.py"
+  - "seeds/seed_block_rms.py"
+  - "seeds/seed_sketch_shampoo.py"
+  - "seeds/seed_magma_repro_module_skip_update.py"
+  - "seeds/seed_magma_repro_module_blockstate.py"
+  - "seeds/seed_magma_rmsprop_blockstate.py"
+  - "seeds/seed_magma_momentum_blockstate.py"
+  - "seeds/seed_magma_polar_blockstate.py"
+  - "seeds/seed_magma_tiled_blockstate.py"
+inject_seed_programs_on_resume: true
+
+# 程序文件后缀（Python 包装）
+file_suffix: ".py"
+
+# diff 进化模式：LLM 输出 SEARCH/REPLACE patch，只改动 DSL 局部
+diff_based_evolution: true
+
+# 防止 LLM 生成超长程序（DSL 通常 < 30 行）
+max_code_length: 3000
+
+# ── LLM 配置（本地 vLLM Qwen30B）──────────────────────────────────────────
+llm:
+  api_base: "http://localhost:8000/v1"
+  api_key: "dummy"
+  # primary_model 是 openevolve 的向后兼容字段，会自动加入 models 列表
+  primary_model: "Qwen3-Coder-30B-A3B-Instruct"
+  primary_model_weight: 1.0
+  temperature: 0.85
+  max_tokens: 2048
+  timeout: 120
+  retries: 3
+  retry_delay: 5
+
+# ── Prompt 配置 ────────────────────────────────────────────────────────────
+prompt:
+  # template_dir: 包含自定义 .txt 模板的目录（相对于此 config.yaml）
+  # openevolve 会从此目录加载 system_prompt.txt 作为 "system_prompt" 模板
+  template_dir: "."
+  # system_message 值为模板文件名（去掉 .txt 后缀）
+  system_message: "system_prompt"
+  # 每次进化展示最优的 3 个程序供 LLM 参考
+  num_top_programs: 3
+  # 同时展示 2 个多样性程序，避免陷入局部最优
+  num_diverse_programs: 2
+  # 把评估 artifact（编译错误/训练末尾 log）反馈给 LLM
+  include_artifacts: true
+  # 展示程序变更历史摘要
+  programs_as_changes_description: false
+  # 至少 45% 的提案必须真的进入新增 DSL 设计空间
+  # 并且优先推动 reproducible MAGMA / module-skip-update 方向
+  forced_exploration_ratio: 0.45
+  forced_exploration_min_primitives: 2
+  forced_exploration_message: >
+    This proposal is part of the mandatory new-DSL exploration budget.
+    Prefer reproducible MAGMA and module-skip-update structures.
+    Use block masking together with either meta mask_seed or meta block_mask_granularity = module,
+    not just small hyperparameter changes.
+  forced_exploration_priority_primitives:
+    - "meta mask_seed ="
+    - "meta block_mask_granularity = module"
+    - "block_mask("
+    - "state_block "
+    - "block_cossim("
+    - "sigmoid("
+  forced_exploration_primitives:
+    - "meta mask_seed ="
+    - "meta block_mask_granularity = module"
+    - "nesterov("
+    - "state_row "
+    - "state_col "
+    - "state_block "
+    - "state_scalar "
+    - "global_state_scalar "
+    - "row_mean("
+    - "col_mean("
+    - "row_var("
+    - "col_var("
+    - "row_rms("
+    - "col_rms("
+    - "block_"
+    - "block_cossim("
+    - "block_mask("
+    - "sigmoid("
+    - "low_rank("
+    - "sketch("
+    - "project_psd("
+
+# ── 程序数据库（MAP-Elites + 岛屿模型）────────────────────────────────────
+database:
+  # 种群大小：小种群适合计算代价高的评估
+  population_size: 100
+  # 精英档案：保留历史最优程序供选择
+  archive_size: 40
+  # 3 个岛屿：增加搜索多样性，岛屿间定期迁移精英
+  num_islands: 3
+
+  # 选择压力（提高探索比例，避免过早收敛于 polar 族）
+  elite_selection_ratio: 0.15   # 15% 概率从精英档案选父程序
+  exploitation_ratio: 0.50      # 50% 概率利用现有最优程序（原65%，降低以增加多样性）
+  exploration_ratio: 0.35       # 35% 概率随机探索（原20%，鼓励未探索方向）
+
+  # ── MAP-Elites 特征维度（Pareto 前沿探索）─────────────────────────────
+  # val_bpb:         验证集 bits-per-byte（越低越好）
+  # opt_state_mem_mb: 优化器状态显存 MB（越少越好）
+  # OpenEvolve 内部会自动对这两个连续值分 bin，
+  # 保留每个 (bpb_bin, mem_bin) 格子中 combined_score 最高的程序。
+  feature_dimensions:
+    - "val_bpb"
+    - "opt_state_mem_mb"
+  feature_bins: 10              # 每维分 10 格 → 10×10 = 100 个格子
+
+  # 岛屿迁移：每 20 次 iteration 进行一次精英迁移
+  migration_interval: 20
+  migration_rate: 0.1
+
+  # 将程序存储在内存中（数量不大，可以全部放内存）
+  in_memory: true
+  log_prompts: true
+  reject_duplicate_signatures: true
+  signature_novelty_penalty: 1.5
+
+# ── 评估器配置 ─────────────────────────────────────────────────────────────
+evaluator:
+  # 多 stage 固定-step 评估需要显著更长总超时
+  timeout: 7200
+  max_retries: 2
+
+  # 4 并发（GPU 0-3 各跑一个训练，由 evaluator.py GPU 池动态分配）
+  parallel_evaluations: 4
+
+  # 启用 artifacts（把编译错误/训练 log 传回 LLM）
+  enable_artifacts: true
+
+  # 级联评估由 evaluator.py 内部的多精度 stages 负责
+  cascade_evaluation: false
+
+multiscale_evaluation:
+  enabled: true
+  target_profile_for_mem: "gpt2_514p3m"
+  aggregate_mode: "weighted_zero_for_missing"
+  stages:
+    - name: "stage_49p8m"
+      model_profile: "gpt2_49p8m"
+      num_steps: 300
+      score_weight: 0.15
+      promote_max_val_bpb: 1.40
+      timeout_seconds: 900
+    - name: "stage_96p0m"
+      model_profile: "gpt2_96p0m"
+      num_steps: 300
+      score_weight: 0.20
+      promote_max_val_bpb: 1.28
+      timeout_seconds: 1200
+    - name: "stage_201p1m"
+      model_profile: "gpt2_201p1m"
+      num_steps: 300
+      score_weight: 0.25
+      promote_max_val_bpb: 1.18
+      timeout_seconds: 1800
+    - name: "stage_514p3m"
+      model_profile: "gpt2_514p3m"
+      num_steps: 300
+      score_weight: 0.40
+      timeout_seconds: 2400
+
+# ── 进化轨迹追踪 ───────────────────────────────────────────────────────────
+evolution_trace:
+  enabled: true
+  format: "jsonl"
+  include_code: true
+  include_prompts: false    # 节省磁盘空间
+  compress: false
+
+multi_agent:
+  enable_multi_agent: false
+  enable_stage2_dsl_evolution: true
+  max_stage1_rounds: 8
+  max_stage2_rounds: 1
+  candidates_per_round: 4
+  max_engineer_repairs: 1
+  bootstrap_seed_limit: 0
+  stage2_failure_window: 3
+  stage2_plateau_window: 3
+  target_stage_failure_window: 2
+  objective_name: "pass_stage_514p3m"
+  objective_summary: >
+    Prioritize candidates that successfully complete stage_514p3m.
+    Use combined_score only as a secondary signal once the target stage is reachable.
+  target_stage_name: "stage_514p3m"
+  target_stage_weight: 0.40
+  target_stage_pass_bonus: 0.30
+  target_stage_fail_penalty: 0.12
+  scalability_weight: 0.15
+  scalability_mem_budget_mb: 3800
+  paper_briefs_dir: "paper_briefs"
+  max_paper_briefs: 4
+  max_paper_summary_chars: 1200
+  output_subdir: "multi_agent"
+
+# ── 早停（关闭：watchdog 负责跨轮持续运行，不在单轮内停止）────────────────────
+# 设为极大 patience 以确保每轮跑满 max_iterations，由 watchdog 控制重启节奏
+early_stopping_patience: 500  # 实际上不会触发（等于 max_iterations）
+convergence_threshold: 0.0001 # 极小阈值，几乎不触发
+early_stopping_metric: "combined_score"

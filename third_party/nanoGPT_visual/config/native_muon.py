@@ -1,0 +1,26 @@
+# 原生超参配置: muon
+
+dataset = 'shakespeare_char'
+batch_size = 64
+block_size = 256
+n_layer = 6
+n_head = 6
+n_embd = 384
+dropout = 0.2
+max_iters = 5000
+lr_decay_iters = 5000
+eval_interval = 250
+eval_iters = 200
+log_interval = 50
+warmup_iters = 100
+always_save_checkpoint = False
+wandb_log = False
+track_memory = True
+compile = True
+gradient_accumulation_steps = 1
+learning_rate = 0.02
+min_lr = 0.002
+momentum = 0.95
+weight_decay = 0.0
+out_dir = 'out-native-muon'
+optimizer_name = 'muon'

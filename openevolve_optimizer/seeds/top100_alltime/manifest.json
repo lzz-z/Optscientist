@@ -1,0 +1,5 @@
+{
+  "source_top_dir": "pareto_opt/alltime_top100_20260324",
+  "output_dir": "openevolve_optimizer/seeds/top100_alltime",
+  "generated": 100
+}

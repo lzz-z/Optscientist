@@ -1,0 +1,114 @@
+{
+  "OE-1": {
+    "run_name": "rank_008__oe_20260325_222424",
+    "source_label": "oe_20260325_222424",
+    "final_rank": 1,
+    "final_val_bpb": 0.7983752117536754,
+    "opt_state_mem_mb": 1913.2091903686523
+  },
+  "OE-2": {
+    "run_name": "rank_009__oe_20260325_155802",
+    "source_label": "oe_20260325_155802",
+    "final_rank": 2,
+    "final_val_bpb": 0.7983902822569034,
+    "opt_state_mem_mb": 1913.2091903686523
+  },
+  "OE-3": {
+    "run_name": "rank_007__oe_20260326_120446",
+    "source_label": "oe_20260326_120446",
+    "final_rank": 3,
+    "final_val_bpb": 0.798424147248713,
+    "opt_state_mem_mb": 1913.2091903686523
+  },
+  "OE-4": {
+    "run_name": "rank_010__oe_20260326_164904",
+    "source_label": "oe_20260326_164904",
+    "final_rank": 4,
+    "final_val_bpb": 0.7984333408375548,
+    "opt_state_mem_mb": 1913.2091903686523
+  },
+  "OE-5": {
+    "run_name": "rank_011__oe_20260326_001655",
+    "source_label": "oe_20260326_001655",
+    "final_rank": 5,
+    "final_val_bpb": 0.7984384031301448,
+    "opt_state_mem_mb": 1913.2091903686523
+  },
+  "OE-6": {
+    "run_name": "rank_015__oe_20260328_192514",
+    "source_label": "oe_20260328_192514",
+    "final_rank": 6,
+    "final_val_bpb": 0.798952487670759,
+    "opt_state_mem_mb": 5359.942729949951
+  },
+  "OE-7": {
+    "run_name": "rank_013__oe_20260325_204431",
+    "source_label": "oe_20260325_204431",
+    "final_rank": 7,
+    "final_val_bpb": 0.7999401584112665,
+    "opt_state_mem_mb": 1915.241268157959
+  },
+  "OE-8": {
+    "run_name": "rank_014__oe_20260327_154435",
+    "source_label": "oe_20260327_154435",
+    "final_rank": 8,
+    "final_val_bpb": 0.8002248687290056,
+    "opt_state_mem_mb": 5248.276767730713
+  },
+  "OE-9": {
+    "run_name": "rank_016__oe_20260328_161700",
+    "source_label": "oe_20260328_161700",
+    "final_rank": 9,
+    "final_val_bpb": 0.800268741931453,
+    "opt_state_mem_mb": 5248.276767730713
+  },
+  "OE-10": {
+    "run_name": "rank_012__oe_20260325_235008",
+    "source_label": "oe_20260325_235008",
+    "final_rank": 10,
+    "final_val_bpb": 0.8015181390175953,
+    "opt_state_mem_mb": 1913.2091903686523
+  },
+  "Muon": {
+    "run_name": "rank_001__muon_dsl",
+    "source_label": "muon_dsl",
+    "final_rank": 11,
+    "final_val_bpb": 0.802948789453371,
+    "opt_state_mem_mb": 1905.7647705078125
+  },
+  "Sophia": {
+    "run_name": "rank_005__sophia_dsl",
+    "source_label": "sophia_dsl",
+    "final_rank": 12,
+    "final_val_bpb": 0.877353202197063,
+    "opt_state_mem_mb": 3811.529541015625
+  },
+  "AdamW": {
+    "run_name": "rank_002__adamw_dsl",
+    "source_label": "adamw_dsl",
+    "final_rank": 13,
+    "final_val_bpb": 0.8984154814844716,
+    "opt_state_mem_mb": 3811.529541015625
+  },
+  "RMSProp": {
+    "run_name": "rank_003__rmsprop_dsl",
+    "source_label": "rmsprop_dsl",
+    "final_rank": 14,
+    "final_val_bpb": 0.9016054240634809,
+    "opt_state_mem_mb": 1905.7647705078125
+  },
+  "Lion": {
+    "run_name": "rank_004__lion_dsl",
+    "source_label": "lion_dsl",
+    "final_rank": 15,
+    "final_val_bpb": 0.9201006555095457,
+    "opt_state_mem_mb": 1905.7647705078125
+  },
+  "SGD+Momentum": {
+    "run_name": "rank_006__sgd_momentum_dsl",
+    "source_label": "sgd_momentum_dsl",
+    "final_rank": 16,
+    "final_val_bpb": 1.1493984203102805,
+    "opt_state_mem_mb": 1905.7647705078125
+  }
+}

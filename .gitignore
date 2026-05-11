@@ -1,0 +1,63 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+.env
+.env.*
+!.env.example
+worktrees/
+results/
+queue/
+.cache/
+
+# Agent prompt files (generated per-session by launchers)
+CLAUDE.md
+AGENTS.md
+
+# Generated optimizer modules
+current_dsl_config.py
+current_dsl_opt.py
+
+# Experimental artifacts
+dev/
+experiments/
+openevolve_optimizer/eval_cache/
+openevolve_optimizer/openevolve_results/
+openevolve_optimizer/openevolve_results_round*/
+openevolve_optimizer/multi_agent_runs/
+openevolve_optimizer/dsl_extensions_registry.json
+nanochat_*_runs/
+pareto_opt/
+agent/run_logs/
+logs/
+*.log
+run.log
+results.tsv
+results.tsv.bak
+pareto_*.png
+pareto_*.html
+loss_step_*.png
+
+# Local datasets / model caches / benchmark outputs
+data/
+data-gym-cache/
+hf_cache/
+out-*/
+third_party/nanoGPT_visual/data/
+third_party/nanoGPT_visual/data-gym-cache/
+third_party/nanoGPT_visual/hf_cache/
+third_party/nanoGPT_visual/out-*/
+third_party/nanochat_vanilla/runs/
+third_party/openevolve/.pytest_cache/
+
+# Do not redistribute local paper copies by default
+paper/*.pdf
