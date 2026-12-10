@@ -1,5 +1,7 @@
 # OptScienist
 
+**[OPTScientist project homepage](https://lzz-z.github.io/Optscientist/)** — method overview, selected research results, optimizer programs, and experimental protocol notes.
+
 `optscienist` is a cleaned, GitHub-ready snapshot of the automatic optimizer-discovery workbench that was assembled from the local `autoresearch`, `nanoGPT_visual`, `nanochat_vanilla`, and `openevolve` projects.
 
 The directory name intentionally follows the requested spelling: `optscienist`.

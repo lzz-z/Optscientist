@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163f35">
+  <title>OPTScientist — A scientific loop for optimizer discovery</title>
+  <meta name="description" content="Executable optimizer programs, specialized design skills, and measured feedback. Explore OPTScientist's method, 201M search experiments, and 1.1B validation results.">
+  <link rel="canonical" href="https://lzz-z.github.io/Optscientist/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OPTScientist — A scientific loop for optimizer discovery">
+  <meta property="og:description" content="From a hypothesis to an executable update rule. Optimizer discovery through programs and experiments.">
+  <meta property="og:url" content="https://lzz-z.github.io/Optscientist/">
+  <meta property="og:image" content="https://lzz-z.github.io/Optscientist/assets/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="header">
+  <div class="nav-wrap">
+    <a class="wordmark" href="#" aria-label="OPTScientist home"><img src="assets/mark.svg" width="30" height="30" alt="">OPT<span>Scientist</span></a>
+    <nav aria-label="Main navigation"><a href="#method">Method</a><a href="#results">Results</a><a href="#programs">Programs</a><a href="#resources">Resources</a></nav>
+    <a class="nav-code" href="https://github.com/lzz-z/Optscientist">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero section-wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="status-dot"></span> Automated optimizer discovery</p>
+      <h1 id="hero-title">Better update rules.<br><em>Discovered through<br class="wide-only"> experiments.</em></h1>
+      <p class="hero-description">OPTScientist turns optimizer design into a scientific loop: propose a hypothesis, express it as a program, and let training results guide the next experiment.</p>
+      <div class="hero-actions"><a class="button primary" href="https://github.com/lzz-z/Optscientist"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16" fill="none" stroke="currentColor" stroke-width="1.7"/></svg> Explore the code <span aria-hidden="true">↗</span></a><a class="button secondary" href="#method">How it works <span aria-hidden="true">↓</span></a></div>
+      <p class="hero-footnote">Executable ideas. Controlled evaluation. Inspectable evidence.</p>
+    </div>
+    <div class="loop-figure" role="img" aria-label="The optimizer discovery loop: a design hypothesis becomes a typed DSL program, which is compiled and trained. Measured results feed into the next hypothesis.">
+      <div class="figure-top"><span class="tiny-label">THE DISCOVERY LOOP</span><span class="figure-id">FIG. 01</span></div>
+      <div class="loop-stage stage-one"><span class="stage-icon">01</span><div><span class="tiny-label">PROPOSE</span><strong>A testable hypothesis</strong></div><span class="stage-detail">specialized skills</span></div>
+      <div class="connector"><span></span><small>make the idea executable</small></div>
+      <div class="loop-program"><div><span class="tiny-label">02 / COMPILE</span><span class="code-tag">optimizer.dsl</span></div><code><span class="code-muted">state</span> m = β * m + (1 − β) * grad<br><span class="code-muted">update</span> = polar(m)</code></div>
+      <div class="connector"><span></span><small>measure, then revise</small></div>
+      <div class="loop-bottom"><div class="loop-stage"><span class="tiny-label">03 / MEASURE</span><strong>Train &amp; evaluate</strong><div class="sparkline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="loop-stage"><span class="tiny-label">04 / REVIEW</span><strong>Learn from evidence</strong><div class="review-lines" aria-hidden="true"><i></i><i></i><i></i></div></div></div>
+      <div class="loop-return"><span aria-hidden="true">↳</span> Evidence informs the next proposal <span aria-hidden="true">↺</span></div>
+    </div>
+  </section>
+
+  <div class="facts section-wrap" aria-label="Research scope">
+    <div><strong>8</strong><span>design specialties</span></div><div><strong>201M</strong><span>source-task parameters</span></div><div><strong>1.1B</strong><span>target-task parameters</span></div><div><strong>5 seeds</strong><span>historical target comparison</span></div>
+  </div>
+
+  <section id="method" class="section-wrap section-block" aria-labelledby="method-title">
+    <div class="section-heading"><p class="eyebrow">01 / The method</p><h2 id="method-title">Optimizer design,<br>as an experimental science.</h2><p>Language models generate ideas. Executable programs and controlled training determine which ideas deserve another look.</p></div>
+    <div class="method-grid">
+      <article class="method-card"><span class="card-number">01</span><h3>Bring domain knowledge</h3><p>Specialized design prompts explore different parts of the optimizer space, from momentum and matrix geometry to stability and memory.</p><div class="skill-tags"><span>Geometry</span><span>Momentum</span><span>Preconditioning</span><span>Normalization</span><span>Stability</span><span>Memory</span><span>Schedules</span><span>Analysis</span></div></article>
+      <article class="method-card"><span class="card-number">02</span><h3>Make every idea executable</h3><p>A typed domain-specific language expresses optimizer state, tensor transformations, and update rules. Candidates pass through compilation before training.</p><div class="mini-pipeline"><span>Hypothesis</span><b aria-hidden="true">→</b><span>DSL</span><b aria-hidden="true">→</b><span>Training</span></div></article>
+      <article class="method-card"><span class="card-number">03</span><h3>Close the evidence loop</h3><p>Measured outcomes inform later proposals. Controlled search arms compare specialized skills with generalist proposals, with and without written reviews.</p><div class="method-note">Search quality and transfer quality are evaluated separately.</div></article>
+    </div>
+  </section>
+
+  <section id="results" class="results-section" aria-labelledby="results-title">
+    <div class="section-wrap section-block">
+      <div class="section-heading results-heading"><div><p class="eyebrow">02 / Selected evidence</p><h2 id="results-title">A promising rule.<br>Five paired training seeds.</h2></div><p>AnnealSink, a historical discovery, combines momentum warmup, a polar transform, and row–column normalization. Here it is compared with the project’s plain-momentum Muon DSL.</p></div>
+      <div class="result-layout">
+        <div class="chart-card">
+          <div class="chart-heading"><div><h3>1.1B target validation</h3><p id="metric-description">Validation bits per byte · lower is better</p></div><div class="segmented" role="group" aria-label="Chart metric"><button type="button" data-metric="bpb" aria-pressed="true">BPB <span aria-hidden="true">↓</span></button><button type="button" data-metric="core" aria-pressed="false">CORE <span aria-hidden="true">↑</span></button></div></div>
+          <div class="legend"><span><i class="dot muon"></i>Muon</span><span><i class="dot anneal"></i>AnnealSink</span><span class="legend-hint">Lines pair the same training seed</span></div>
+          <div id="paired-chart" class="paired-chart" aria-live="polite"><p class="chart-loading">BPB means: Muon 0.737866 · AnnealSink 0.735263. Individual seed values are available below.</p></div>
+          <p class="chart-caption">FineWeb-Edu · 22.02B training tokens · matrix lr = 0.02</p>
+        </div>
+        <aside class="result-summary" aria-label="Comparison summary"><span class="tiny-label" id="summary-label">LOWER BPB, PAIRED SEEDS</span><div class="big-stat" id="win-count">5<span>/ 5</span></div><p id="result-interpretation">AnnealSink has lower validation BPB in every paired run under this recipe.</p><div class="mean-comparison"><div><span>Muon</span><strong id="muon-mean">0.737866</strong><small id="muon-sd">± 0.001994</small></div><div><span>AnnealSink</span><strong id="anneal-mean">0.735263</strong><small id="anneal-sd">± 0.000341</small></div></div><p class="stat-note">Mean ± sample standard deviation across 5 training seeds; not a confidence interval.</p></aside>
+      </div>
+      <details class="data-details"><summary>Inspect individual seed results <span aria-hidden="true">+</span></summary><div class="table-scroll" tabindex="0" role="region" aria-label="Experiment data; scroll horizontally for all columns"><table><caption>Full target runs, 21,000 updates each. BPB ↓ · CORE ↑</caption><thead><tr><th scope="col">Training seed</th><th scope="col">Muon BPB</th><th scope="col">AnnealSink BPB</th><th scope="col">Muon CORE</th><th scope="col">AnnealSink CORE</th></tr></thead><tbody id="seed-table">
+        <tr><th scope="row">0</th><td>0.737762</td><td>0.735023</td><td>0.273494</td><td>0.261862</td></tr>
+        <tr><th scope="row">1</th><td>0.741056</td><td>0.735772</td><td>0.264265</td><td>0.268341</td></tr>
+        <tr><th scope="row">2</th><td>0.736130</td><td>0.735114</td><td>0.276615</td><td>0.280246</td></tr>
+        <tr><th scope="row">3</th><td>0.736246</td><td>0.734958</td><td>0.258637</td><td>0.269839</td></tr>
+        <tr><th scope="row">4</th><td>0.738135</td><td>0.735447</td><td>0.265258</td><td>0.266440</td></tr>
+      </tbody></table></div></details>
+      <p class="evidence-note">This comparison describes one target recipe, not universal superiority. AnnealSink predates the current Skills ablation; target-task results also informed earlier development. CORE is nanochat’s centered aggregate of downstream task scores; small mean differences do not establish a reliable advantage.</p>
+    </div>
+  </section>
+
+  <section id="search" class="section-wrap section-block search-section" aria-labelledby="search-title">
+    <div class="section-heading"><p class="eyebrow">03 / Controlled source search</p><h2 id="search-title">What helps a search find<br>a better optimizer?</h2><p>Four proposal strategies. The same 201M source recipe. A budget of 60 new designs per arm. These results describe one search seed, with training seed fixed at 42.</p></div>
+    <div class="table-scroll source-table" tabindex="0" role="region" aria-label="Source search results; scroll horizontally for all columns"><table><caption>201M · ClimbMix · search seed 0 · best validation BPB ↓</caption><thead><tr><th scope="col">Proposal strategy</th><th scope="col">Finite results</th><th scope="col">Best BPB ↓</th><th scope="col">Best trial</th></tr></thead><tbody>
+      <tr><th scope="row">Skills + review</th><td>59 / 60</td><td>0.823897</td><td>s0054</td></tr>
+      <tr><th scope="row">Skills, no review</th><td>60 / 60</td><td>0.820233</td><td>s0058</td></tr>
+      <tr class="best-row"><th scope="row">Generalist + review <span class="table-badge">Best in this search</span></th><td>59 / 60</td><td>0.819213</td><td>s0053</td></tr>
+      <tr><th scope="row">Generalist, no review</th><td>60 / 60</td><td>0.825328</td><td>s0054</td></tr>
+    </tbody></table></div>
+    <div class="search-notes"><p><strong>Reference:</strong> initial FismoLite at lr = 0.02 achieved 0.825429 BPB in the same source protocol. The best new design, FismoLite + tanh, uses lr = 0.024 and wd = 0.02.</p><p><strong>Scope:</strong> each arm has 60 training outcomes. Two candidates failed; the generalist + review arm’s final review was interrupted after training. These runs do not establish a general benefit from skills or reviews.</p></div>
+    <article class="transfer-note"><div class="transfer-symbol" aria-hidden="true">↗</div><div><p class="tiny-label">TRANSFER IS AN EXPERIMENT, TOO</p><h3>A source winner does not automatically win on the target.</h3><p>FismoLite + tanh reached <strong>0.739736</strong> and <strong>0.744280</strong> BPB at 1.1B (seeds 0 and 1), both worse than the corresponding Muon runs. Its fixed wd = 0.02 differs from Muon’s native decay schedule. Data, tokenizer, attention, and training recipe also change between source and target; this is not an isolated test of model scale.</p></div></article>
+  </section>
+
+  <section id="programs" class="program-section" aria-labelledby="program-title"><div class="section-wrap section-block">
+    <div class="section-heading"><p class="eyebrow">04 / Executable discoveries</p><h2 id="program-title">Read the update rule.</h2><p>Compact optimizer programs expose the mechanism behind a score. Inspect the exact DSL used for these experiments.</p></div>
+    <div class="program-layout"><div class="program-sidebar"><div class="program-choices" role="group" aria-label="Select optimizer program"><button type="button" data-program="si_anneal_sink" aria-pressed="true"><span>01</span>AnnealSink <b aria-hidden="true">↗</b></button><button type="button" data-program="muon" aria-pressed="false"><span>02</span>Muon <b aria-hidden="true">↗</b></button><button type="button" data-program="source8_generalist_s0053" aria-pressed="false"><span>03</span>FismoLite + tanh <b aria-hidden="true">↗</b></button></div><div class="program-explanation" aria-live="polite"><span class="tiny-label" id="program-kind">HISTORICAL DISCOVERY</span><h3 id="program-name">AnnealSink</h3><p id="program-description">Warm up the momentum coefficient, apply Nesterov lookahead and a polar transform, then normalize rows and columns while restoring the update norm.</p><p id="program-context" class="program-context">1.1B · 5 training seeds · matrix lr = 0.02</p></div></div>
+    <div class="code-window"><div class="code-toolbar"><span id="code-filename">si_anneal_sink.dsl</span><div><a id="download-dsl" href="assets/si_anneal_sink.dsl" download>Download <span aria-hidden="true">↓</span></a><button type="button" id="copy-code" aria-label="Copy optimizer DSL">Copy</button></div></div><pre tabindex="0" aria-label="Optimizer DSL source"><code id="dsl-code">hparam lr = 0.02
+hparam beta1 = 0.95
+meta kind = Mat2D
+meta bias_correction = false
+
+warmup = sigmoid((step - 50) / 25)
+beta_eff = beta1 * warmup
+state m = beta_eff * m + (1 - beta_eff) * grad
+base = nesterov(m, grad, beta1)
+D = polar(base)
+x = D * rsqrt(row_mean(square(D)) + eps)
+x = x * rsqrt(col_mean(square(x)) + eps)
+corr = norm(D) / (norm(x) + eps)
+update = x * corr</code></pre><div class="code-footer"><span>Mat2D / matrix update rule</span><span id="copy-status" role="status" aria-live="polite">Exact experiment artifact</span></div></div></div>
+    <p class="program-footnote">The Muon baseline here uses plain momentum before <code>polar(m)</code>. It does not use the Nesterov variant. Non-matrix parameters and optimizer schedules are handled by the training recipe.</p>
+  </div></section>
+
+  <section id="resources" class="section-wrap section-block resources-section" aria-labelledby="resources-title"><div class="section-heading"><p class="eyebrow">05 / Inspect &amp; build</p><h2 id="resources-title">Start with the evidence.</h2><p>Explore the workbench, inspect the experimental conditions, or download the numerical snapshot behind this page.</p></div>
+    <div class="resource-grid"><a class="resource-card" href="https://github.com/lzz-z/Optscientist"><span class="tiny-label">REPOSITORY <span aria-hidden="true">↗</span></span><h3>Explore the workbench</h3><p>Optimizer DSL, search infrastructure, and training environments.</p><span class="resource-link">lzz-z / Optscientist</span></a><a class="resource-card" href="data/research.json" download><span class="tiny-label">RESEARCH SNAPSHOT <span aria-hidden="true">↓</span></span><h3>Inspect the numbers</h3><p>Seed-level results, exact programs, protocol metadata, and source fingerprints.</p><span class="resource-link">Download JSON</span></a><a class="resource-card" href="https://github.com/lzz-z/Optscientist/blob/main/site/PROTOCOL.md"><span class="tiny-label">EXPERIMENT NOTES <span aria-hidden="true">↗</span></span><h3>Understand the comparison</h3><p>Metric definitions, recipe differences, and the limits of the evidence.</p><span class="resource-link">Read protocol notes</span></a></div>
+    <details class="protocol-details"><summary>Source and target protocols <span aria-hidden="true">+</span></summary><div class="table-scroll" tabindex="0" role="region" aria-label="Experiment data; scroll horizontally for all columns"><table><caption>Different tasks; absolute BPB values should not be compared across columns.</caption><thead><tr><th scope="col">Setting</th><th scope="col">Source search</th><th scope="col">Target validation</th></tr></thead><tbody><tr><th scope="row">Model parameters</th><td>201.1M</td><td>1,099,370,314</td></tr><tr><th scope="row">Dataset</th><td>ClimbMix</td><td>FineWeb-Edu</td></tr><tr><th scope="row">Vocabulary / context</th><td>8,192 / 2,048</td><td>32,768 / 2,048</td></tr><tr><th scope="row">Training updates</th><td>7,672</td><td>21,000</td></tr><tr><th scope="row">Global batch (tokens)</th><td>524,288</td><td>1,048,576</td></tr><tr><th scope="row">Training seeds</th><td>42</td><td>0–4 for Muon / AnnealSink</td></tr><tr><th scope="row">Scope</th><td>4 arms × 60 new designs; search seed 0</td><td>Historical comparison; native wd schedule</td></tr></tbody></table></div></details>
+    <p class="release-note">The repository contains the public workbench snapshot. The experimental snapshot on this page is newer; it does not imply that every current research runner has been released.</p>
+  </section>
+</main>
+<footer class="footer"><div class="section-wrap footer-inner"><a class="wordmark" href="#"><img src="assets/mark.svg" width="28" height="28" alt="">OPT<span>Scientist</span></a><p>A scientific loop for optimizer discovery.</p><div><span>Research snapshot · 10 Dec 2026</span><a href="https://github.com/lzz-z/Optscientist">GitHub <span aria-hidden="true">↗</span></a></div></div></footer>
+<noscript><p class="noscript-note">Interactive charts and program switching require JavaScript. All reported results remain available in the tables and <a href="data/research.json">research snapshot</a>.</p></noscript>
+</body>
+</html>

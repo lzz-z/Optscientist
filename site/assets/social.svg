@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#faf9f5"/>
+<path d="M0 0H1200V9H0Z" fill="#193c33"/>
+<g font-family="Arial, sans-serif" fill="#193c33">
+<rect x="65" y="61" width="44" height="44" rx="12" fill="#193c33"/>
+<path d="M77 91V75h8l8 16h5V75" fill="none" stroke="#e6edc4" stroke-width="3" stroke-linejoin="round"/>
+<text x="125" y="92" font-size="30" font-weight="600">OPTScientist</text>
+<text x="67" y="178" font-size="13" letter-spacing="2" fill="#22735a">AUTOMATED OPTIMIZER DISCOVERY</text>
+<g font-family="Georgia, serif" font-size="62" letter-spacing="-2"><text x="63" y="268">Better update rules.</text><text x="63" y="342" fill="#22735a" font-style="italic">Discovered through</text><text x="63" y="414" fill="#22735a" font-style="italic">experiments.</text></g>
+<text x="68" y="481" font-size="17" fill="#68766c">Executable ideas. Controlled evaluation. Inspectable evidence.</text>
+<path d="M67 523H1133" stroke="#dddfd4"/>
+<text x="67" y="570" font-size="15">201M source search</text><text x="343" y="570" font-size="15">1.1B target validation</text><text x="890" y="570" font-size="14" fill="#68766c">lzz-z.github.io/Optscientist</text>
+<g transform="translate(776 169)"><rect width="355" height="302" rx="12" fill="#edf0e6" stroke="#d6ddcd"/>
+<path d="M44 70V224H309" fill="none" stroke="#a1b391" stroke-width="2"/>
+<rect x="27" y="29" width="298" height="58" rx="5" fill="#fffef9" stroke="#d6ddcd"/><text x="45" y="63" font-size="16">01   Propose a hypothesis</text>
+<rect x="27" y="122" width="298" height="58" rx="5" fill="#193c33"/><text x="45" y="157" font-family="monospace" fill="#e6edc4" font-size="15">02   update = polar(m)</text>
+<rect x="27" y="215" width="298" height="58" rx="5" fill="#fffef9" stroke="#d6ddcd"/><text x="45" y="250" font-size="16">03   Measure. Learn. Repeat.</text>
+</g></g></svg>

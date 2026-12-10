@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-12-10",
+  "target": [
+    {
+      "id": "muon",
+      "label": "Muon",
+      "matrix_lr": 0.02,
+      "seeds": [
+        {
+          "seed": 0,
+          "bpb": 0.737761917671593,
+          "core": 0.27349379242343463
+        },
+        {
+          "seed": 1,
+          "bpb": 0.7410564806971878,
+          "core": 0.2642650099934772
+        },
+        {
+          "seed": 2,
+          "bpb": 0.7361296788955636,
+          "core": 0.2766147876379612
+        },
+        {
+          "seed": 3,
+          "bpb": 0.7362458891289313,
+          "core": 0.25863723735874483
+        },
+        {
+          "seed": 4,
+          "bpb": 0.7381346982198922,
+          "core": 0.2652576751174616
+        }
+      ],
+      "statistics": {
+        "bpb": {
+          "mean": 0.7378657329226336,
+          "sample_sd": 0.0019938510977002715
+        },
+        "core": {
+          "mean": 0.2676537005062159,
+          "sample_sd": 0.007296035309136726
+        }
+      }
+    },
+    {
+      "id": "si_anneal_sink",
+      "label": "AnnealSink",
+      "matrix_lr": 0.02,
+      "seeds": [
+        {
+          "seed": 0,
+          "bpb": 0.7350229757317244,
+          "core": 0.26186151003667507
+        },
+        {
+          "seed": 1,
+          "bpb": 0.7357716210258032,
+          "core": 0.26834077271772194
+        },
+        {
+          "seed": 2,
+          "bpb": 0.7351135231143584,
+          "core": 0.2802456614030487
+        },
+        {
+          "seed": 3,
+          "bpb": 0.7349579166226081,
+          "core": 0.26983927813769953
+        },
+        {
+          "seed": 4,
+          "bpb": 0.7354468492118698,
+          "core": 0.2664396466243076
+        }
+      ],
+      "statistics": {
+        "bpb": {
+          "mean": 0.7352625771412727,
+          "sample_sd": 0.000341147271134437
+        },
+        "core": {
+          "mean": 0.26934537378389056,
+          "sample_sd": 0.006791923547605179
+        }
+      }
+    }
+  ],
+  "source": [
+    {
+      "id": "skills",
+      "label": "Skills + review",
+      "search_seed": 0,
+      "budget": 60,
+      "successful": 59,
+      "best_bpb": 0.823897,
+      "best_trial": "s0054",
+      "review_status": "completed"
+    },
+    {
+      "id": "skills_no_review",
+      "label": "Skills, no review",
+      "search_seed": 0,
+      "budget": 60,
+      "successful": 60,
+      "best_bpb": 0.820233,
+      "best_trial": "s0058",
+      "review_status": "completed"
+    },
+    {
+      "id": "generalist",
+      "label": "Generalist + review",
+      "search_seed": 0,
+      "budget": 60,
+      "successful": 59,
+      "best_bpb": 0.819213,
+      "best_trial": "s0053",
+      "review_status": "interrupted_during_final_review"
+    },
+    {
+      "id": "generalist_no_review",
+      "label": "Generalist, no review",
+      "search_seed": 0,
+      "budget": 60,
+      "successful": 60,
+      "best_bpb": 0.825328,
+      "best_trial": "s0054",
+      "review_status": "completed"
+    }
+  ],
+  "transfer": [
+    {
+      "seed": 0,
+      "bpb": 0.7397362695983329,
+      "core": 0.25164370841253997
+    },
+    {
+      "seed": 1,
+      "bpb": 0.7442803981427583,
+      "core": 0.26100881140703414
+    }
+  ],
+  "programs": [
+    {
+      "id": "si_anneal_sink",
+      "label": "AnnealSink",
+      "dsl": "hparam lr = 0.02\nhparam beta1 = 0.95\nmeta kind = Mat2D\nmeta bias_correction = false\n\nwarmup = sigmoid((step - 50) / 25)\nbeta_eff = beta1 * warmup\nstate m = beta_eff * m + (1 - beta_eff) * grad\nbase = nesterov(m, grad, beta1)\nD = polar(base)\nx = D * rsqrt(row_mean(square(D)) + eps)\nx = x * rsqrt(col_mean(square(x)) + eps)\ncorr = norm(D) / (norm(x) + eps)\nupdate = x * corr\n",
+      "sha256": "5cd0d5c029f4f423f65e231f0e033aa7a965cdcd004ae4c6ea81a018e7506a87"
+    },
+    {
+      "id": "muon",
+      "label": "Muon",
+      "dsl": "meta kind = Mat2D\nhparam lr       = 0.02\nhparam momentum = 0.95\n\nstate m = momentum * m + (1 - momentum) * grad\nupdate = polar(m)\n",
+      "sha256": "d7644405ae79627d57eca8212f35258e0eaf7df1f7e63b606b3b6d78bff4ed0a"
+    },
+    {
+      "id": "source8_generalist_s0053",
+      "label": "FismoLite + tanh",
+      "dsl": "meta kind = Mat2D\nmeta bias_correction = false\nhparam lr = 0.024\nhparam beta1 = 0.95\nhparam wd = 0.02\nhparam gamma = 1.0\nstate m = beta1 * m + (1 - beta1) * grad\nmn = nesterov(m, grad, beta1)\nscale = rms(mn) + eps\ngm = tanh(mn / (gamma * scale))\nrq = row_mean(square(gm)) + eps\nrs = col_mean(square(gm)) + eps\nrfac = sqrt(rsqrt(rq))\ncfac = sqrt(rsqrt(rs))\nwhite = rfac * gm * cfac\nD = polar(white)\nraw = rfac * D * cfac\nupdate = raw * (norm(D) / (norm(raw) + eps))\n",
+      "sha256": "73213eaf3a40c81d8eefa7fd2db29aef0718e37bb19c4a4113f138952b8489aa"
+    }
+  ],
+  "protocols": {
+    "source": {
+      "parameters_M": 201.1,
+      "dataset": "ClimbMix",
+      "vocabulary": 8192,
+      "sequence_length": 2048,
+      "steps": 7672,
+      "global_batch_tokens": 524288,
+      "training_seed": 42,
+      "search_seed": 0,
+      "protocol_sha256": "1a503ac82dd9b54a988783a908abcdbcea9fa3c77889c12c4696aed1a4c062fc"
+    },
+    "target": {
+      "parameters": 1099370314,
+      "dataset": "FineWeb-Edu",
+      "vocabulary": 32768,
+      "sequence_length": 2048,
+      "steps": 21000,
+      "global_batch_tokens": 1048576,
+      "training_tokens": 22020096000,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "matrix_lr": 0.02,
+      "weight_decay": "native schedule, about 0.05706465 to 0"
+    }
+  },
+  "limitations": [
+    "AnnealSink is a historical discovery, not a product of the current Skills ablation.",
+    "Muon denotes the plain-momentum polar DSL shipped here, not every Muon implementation.",
+    "Source ablations use one search seed per arm and training seed 42; they are descriptive.",
+    "Source and target differ in data, tokenizer, attention, and optimizer schedules as well as scale.",
+    "FismoLite+tanh target runs use fixed weight decay 0.02, unlike the historical Muon comparison.",
+    "Sample standard deviations describe seed variation, not confidence intervals.",
+    "Target recipe results informed earlier development; these are not a blind held-out task test."
+  ],
+  "provenance": [
+    {
+      "path": "nanochat_dsl_runs/e1n_muon_20tpp_seed0/result.json",
+      "sha256": "7b7f2db9381b8ca153e63941b2cd962c47b6967c1a6161afc0edfe9f77ca8656"
+    },
+    {
+      "path": "nanochat_dsl_runs/e1n_muon_20tpp_seed0/core_results.json",
+      "sha256": "b29f8587b8b74ce6023bdc7181c0261e23c2d28e449220042132ddec9156f35a"
+    },
+    {
+      "path": "nanochat_dsl_runs/e1n_muon_20tpp_seed1/result.json",
+      "sha256": "458221f7858b6f76017fa7081d990c6d847b7b241446797b575456e1d4e6a1bd"
+    },
+    {
+      "path": "nanochat_dsl_runs/e1n_muon_20tpp_seed1/core_results.json",
+      "sha256": "950e04c4089271a8f2961b290d6e1f58b5b30f31d679ff036a0c269cd352db7e"
+    },
+    {
+      "path": "nanochat_dsl_runs/e1n_muon_20tpp_seed2/result.json",
+      "sha256": "0967c8432a85b11ff90fbb9e13a21e8b9535d2379f613337b2d847389e11ac24"
+    },
+    {
+      "path": "nanochat_dsl_runs/e1n_muon_20tpp_seed2/core_results.json",
+      "sha256": "0382f23e38ef2714f70692bcbc5e12db8b45b87b6b0105af658619daec702bba"
+    },
+    {
+      "path": "nanochat_dsl_runs/e1n_muon_20tpp_seed3/result.json",
+      "sha256": "8f6f4f1ea17226532c9d6032c8540944c40a2e2f36203a19e8eedb66ef68abd6"
+    },
+    {
+      "path": "nanochat_dsl_runs/e1n_muon_20tpp_seed3/core_results.json",
+      "sha256": "1b095a421af3c25ff8ac240f3246d679c10456b8743fd892e0d88f36b216b9cb"
+    },
+    {
+      "path": "nanochat_dsl_runs/e1n_muon_20tpp_seed4/result.json",
+      "sha256": "40815e61163cf775c099285fa560a10627dfb189ff6e0812ff9a8e517d8f595f"
+    },
+    {
+      "path": "nanochat_dsl_runs/e1n_muon_20tpp_seed4/core_results.json",
+      "sha256": "5e2b5a0383dbcabc687e6f602282ee2348ad52de91ed2c74b82ed1d1907d9338"
+    },
+    {
+      "path": "nanochat_dsl_runs/e1n_si_anneal_sink_20tpp_seed0/result.json",
+      "sha256": "d53f3cf31d9e0a7b40b1579db86aaedcaf53b6ca7f00b90452ff69f8b1881496"
+    },
+    {
+      "path": "nanochat_dsl_runs/e1n_si_anneal_sink_20tpp_seed0/core_results.json",
+      "sha256": "0abe85bb92ff498ba8b9aec14dc71d566e5314a42b7c2c1c6163a6cf3a505add"
+    },
+    {
+      "path": "nanochat_dsl_runs/e1n_si_anneal_sink_20tpp_seed1/result.json",
+      "sha256": "078595e5981020941ee761aa96f07229db1b8b841da2e1dc770c2150a50825a5"
+    },
+    {
+      "path": "nanochat_dsl_runs/e1n_si_anneal_sink_20tpp_seed1/core_results.json",
+      "sha256": "d1b5e28e9eec98ef4b8eb3b474975fd0b6c5e078eb1c34307bd54603a9a5f837"
+    },
+    {
+      "path": "nanochat_dsl_runs/e1n_si_anneal_sink_20tpp_seed2/result.json",
+      "sha256": "9205532005e70fb8615413fd30f8f1f2b3d60a166f8152fec9e03b66b4491213"
+    },
+    {
+      "path": "nanochat_dsl_runs/e1n_si_anneal_sink_20tpp_seed2/core_results.json",
+      "sha256": "edf55f293344da09b7fb4b988230b30252cebd2285e562b4b1f742849540e711"
+    },
+    {
+      "path": "nanochat_dsl_runs/e1n_si_anneal_sink_20tpp_seed3/result.json",
+      "sha256": "79b01eabad7ffbc5b9827ad5e0ff79943ff5fe88de1df230373e691083ece659"
+    },
+    {
+      "path": "nanochat_dsl_runs/e1n_si_anneal_sink_20tpp_seed3/core_results.json",
+      "sha256": "92f4e2a97fa8aad2d0f2d9951bdaaf6b4985ee44f79dacc8fadd99b85608465f"
+    },
+    {
+      "path": "nanochat_dsl_runs/e1n_si_anneal_sink_20tpp_seed4/result.json",
+      "sha256": "2e018537e6f12a259fc9d5820def920eb054bfe2278cb57cc2d6f05463477b00"
+    },
+    {
+      "path": "nanochat_dsl_runs/e1n_si_anneal_sink_20tpp_seed4/core_results.json",
+      "sha256": "fe05c5ca3a734a81c55722e260ec2c6144f81f24386a4ab61a3a12cfe1bdb3bd"
+    },
+    {
+      "path": "analysis/source_8gpu_seed0_20261209/summary.json",
+      "sha256": "b5e2ffecfb05eebe72c87dfd89f5f8e03230b494a4025967943db82f4e18d5e7"
+    },
+    {
+      "path": "nanochat_dsl_runs/e1n_source8_generalist_s0053_sourcewd_20tpp_seed0/result.json",
+      "sha256": "992b2b519c8c16abb1a8a32b6da0e00308bc600c282d7b5437a92e7aa48b3272"
+    },
+    {
+      "path": "nanochat_dsl_runs/e1n_source8_generalist_s0053_sourcewd_20tpp_seed0/core_results.json",
+      "sha256": "9550029fcdd6f2cff6cb88124948ac23c74712b708dc74e7b24bee14a11d7c52"
+    },
+    {
+      "path": "nanochat_dsl_runs/e1n_source8_generalist_s0053_sourcewd_20tpp_seed1/result.json",
+      "sha256": "4e8f3b10850eb585a122784291209ccaed455231021258680d4c20dc2f2c1258"
+    },
+    {
+      "path": "nanochat_dsl_runs/e1n_source8_generalist_s0053_sourcewd_20tpp_seed1/core_results.json",
+      "sha256": "d1b2d91c0e91d31bf588533f92a665e1ea4ea2a312aa80d7257e4d9a3ec5025e"
+    },
+    {
+      "path": "sentinel_dsls/si_anneal_sink.dsl",
+      "sha256": "5cd0d5c029f4f423f65e231f0e033aa7a965cdcd004ae4c6ea81a018e7506a87"
+    },
+    {
+      "path": "sentinel_dsls/muon.dsl",
+      "sha256": "d7644405ae79627d57eca8212f35258e0eaf7df1f7e63b606b3b6d78bff4ed0a"
+    },
+    {
+      "path": "sentinel_dsls/source8_generalist_s0053.dsl",
+      "sha256": "73213eaf3a40c81d8eefa7fd2db29aef0718e37bb19c4a4113f138952b8489aa"
+    }
+  ]
+}
